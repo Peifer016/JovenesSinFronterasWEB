@@ -1,0 +1,46 @@
+<!-- src/app/features/dashboard/dashboard.component.html -->
+<div class="container-fluid">
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+      <a class="navbar-brand" href="#">My Project</a>
+      <div class="navbar-nav ms-auto">
+        <span class="navbar-text me-3">Hola, {{ user?.name }}</span>
+        <button class="btn btn-outline-light btn-sm" (click)="logout()">Cerrar Sesión</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-12">
+        <div class="card">
+          <div class="card-body text-center">
+            <h1>¡Bienvenido al Dashboard!</h1>
+            <p class="lead">Has iniciado sesión correctamente</p>
+            
+            <div class="row mt-4">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-body">
+                    <h5>Información del Usuario</h5>
+                    <p><strong>ID:</strong> {{ user?.id }}</p>
+                    <p><strong>Email:</strong> {{ user?.email }}</p>
+                    <p><strong>Nombre:</strong> {{ user?.name }}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-body">
+                    <h5>Token JWT</h5>
+                    <p class="text-truncate"><strong>Token:</strong> {{ getTokenPreview() }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
