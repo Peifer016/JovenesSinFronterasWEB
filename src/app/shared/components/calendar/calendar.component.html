@@ -1,0 +1,105 @@
+<div class="calendar-wrapper" [class]="customClass">
+  <!-- Header opcional -->
+  <header *ngIf="showHeader" class="clearfix bg-gray-800 text-white py-6 text-center">
+    <h1 class="text-3xl font-bold">
+      Calendario 
+      <span class="block text-lg font-light mt-2">A Flexible Calendar Plugin</span>
+    </h1>
+  </header>
+
+  <section class="py-4 px-4">
+    <div class="main max-w-4xl mx-auto">
+      <div class="custom-calendar-wrap bg-white rounded-lg shadow-lg overflow-hidden">
+        <div class="custom-inner relative">
+          
+          <!-- Header del calendario -->
+          <div class="custom-header bg-red-500 px-6 py-4 flex items-center justify-between relative border-b border-gray-200">
+            <nav class="flex items-center">
+              <span 
+                class="custom-prev w-8 h-8 cursor-pointer text-white flex items-center justify-center text-xl hover:text-gray-200 transition-colors"
+                (click)="prevMonth()">
+                ‹
+              </span>
+              <span 
+                class="custom-next w-8 h-8 cursor-pointer text-white flex items-center justify-center text-xl hover:text-gray-200 transition-colors"
+                (click)="nextMonth()">
+                ›
+              </span>
+            </nav>
+            
+            <div class="text-center flex-1">
+              <h2 class="custom-month text-white font-bold text-xl">{{ currentMonth }}</h2>
+              <h3 class="custom-year text-white font-bold text-sm">{{ currentYear }}</h3>
+            </div>
+            
+            <button 
+              class="text-white text-sm bg-red-600 hover:bg-red-700 px-3 py-1 rounded transition-colors"
+              (click)="gotoToday()">
+              Hoy
+            </button>
+          </div>
+          
+          <!-- Calendario -->
+          <div class="fc-calendar-container bg-gray-50 p-6">
+            <div class="fc-calendar w-full">
+              
+              <!-- Días de la semana -->
+              <div class="fc-head grid grid-cols-7 bg-transparent text-red-500 font-bold text-sm uppercase py-2">
+                <div *ngFor="let day of calendarData?.weekDays" 
+                     class="text-center">
+                  {{ day }}
+                </div>
+              </div>
+              
+              <!-- Cuerpo del calendario -->
+              <div class="fc-body border border-gray-300 rounded-lg overflow-hidden">
+                <div *ngFor="let week of calendarData?.days" 
+                     class="fc-row grid grid-cols-7 border-b border-gray-300 last:border-b-0">
+                  
+                  <div *ngFor="let day of week"
+                       [class]="getDayClass(day)"
+                       class="fc-day border-r border-gray-300 p-2 relative min-h-20 cursor-pointer bg-white hover:bg-gray-50 transition-colors last:border-r-0"
+                       (click)="onDayClick(day)">
+                    
+                    <span *ngIf="day.date" 
+                          class="fc-date absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-gray-600 font-normal text-lg pointer-events-none">
+                      {{ day.dayNumber }}
+                    </span>
+                    
+                    <span class="fc-weekday sr-only">
+                      {{ calendarData?.weekDays[day.date?.getDay()] }}
+                    </span>
+                    
+                    <div *ngIf="day.content" class="fc-content absolute bottom-1 left-1/2 transform -translate-x-1/2 text-xs text-gray-400">
+                      •
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de eventos -->
+  <div *ngIf="showEvents" 
+       class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-lg shadow-xl max-w-md w-full max-h-96 overflow-y-auto">
+      <div class="custom-content-reveal bg-gray-50 bg-opacity-90 w-full h-full relative">
+        
+        <h4 class="bg-white text-gray-700 uppercase text-xs font-light tracking-widest py-4 px-6 border-b border-gray-200 border-t-4 red-t-pink-500 shadow-sm mb-6">
+          Eventos para {{ selectedDateProperties?.monthname }} {{ selectedDateProperties?.day }}, {{ selectedDateProperties?.year }}
+        </h4>
+        
+        <div class="px-6 pb-6" [innerHTML]="selectedEvents"></div>
+        
+        <span class="custom-content-close absolute top-4 right-4 w-5 h-5  rounded shadow-sm cursor-pointer flex items-center justify-center text-white text-sm"
+              (click)="hideEvents()">
+          ×
+        </span>
+      </div>
+    </div>
+  </div>
+</div>

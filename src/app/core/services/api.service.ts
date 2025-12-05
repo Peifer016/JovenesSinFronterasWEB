@@ -22,24 +22,13 @@ export class ApiService {
   // En api.service.ts
   post<T>(endpoint: string, data: any): Observable<T> {
     const url = `${this.apiUrl}${endpoint}`;
-    console.log('🔗 URL REAL QUE SE ENVÍA:', url);
-    console.log('📤 DATOS QUE SE ENVÍAN:', data);
     
     return this.http.post<T>(url, data, {
       headers: new HttpHeaders({
         'Content-Type': 'application/json'
       }),
       withCredentials: true
-    }).pipe(
-      catchError(error => {
-        console.error('❌ ERROR COMPLETO:', {
-          status: error.status,
-          url: error.url,
-          message: error.message
-        });
-        throw error;
-      })
-    );
+    });
   }
 
   put<T>(endpoint: string, data: any): Observable<T> {

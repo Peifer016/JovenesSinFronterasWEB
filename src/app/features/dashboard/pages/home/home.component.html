@@ -1,0 +1,181 @@
+<div
+  class="w-full bg-center bg-cover min-h-screen"
+  [style.background-image]="'url(assets/images/img-06.jpg)'"
+>
+  <div class="container max-w-full py-8">
+    <div class="wave-container">
+      <h1 class="wave-text text-white font-semibold py-2 text-center text-bold">
+        <span>JÓVENES SIN FRONTERAS</span>
+      </h1>
+    </div>
+
+    <!-- BOTONES DE ACCIÓN -->
+    <div
+      class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-8 px-4"
+    >
+      <button
+        [routerLink]="['/login']"
+        class="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center space-x-3 w-full sm:w-auto justify-center"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"
+          />
+        </svg>
+        <span class="text-lg">Iniciar Sesión</span>
+      </button>
+
+      <button
+        [routerLink]="['/register']"
+        class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex items-center space-x-3 w-full sm:w-auto justify-center"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-6 w-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+          />
+        </svg>
+        <span class="text-lg">Registrarse</span>
+      </button>
+    </div>
+
+    <!-- Mensaje para usuarios no registrados -->
+    <div class="text-center mb-8 px-4">
+      <p
+        class="text-white/90 text-lg font-medium backdrop-blur-sm bg-black/20 inline-block px-4 py-2 rounded-full"
+      >
+        Únete a nuestra comunidad para acceder a más contenido
+      </p>
+    </div>
+
+    <section class="bg-white dark:bg-gray-900 rounded-lg shadow-lg">
+      <div class="container px-6 py-10 mx-auto">
+        <div class="lg:-mx-6 lg:flex lg:items-center">
+          <img
+            [src]="currentImage"
+            [alt]="currentTitle"
+            class="object-cover object-center lg:w-1/2 lg:mx-6 w-full h-96 rounded-lg lg:h-[36rem] transition-opacity duration-500"
+          />
+
+          <div class="mt-8 lg:w-1/2 lg:px-6 lg:mt-0">
+            <p class="text-5xl font-semibold text-blue-500">“</p>
+            <h1
+              class="text-2xl font-semibold text-gray-800 dark:text-white lg:text-3xl lg:w-96"
+            >
+              DÍA DE LA AMISTAD
+            </h1>
+
+            <p
+              class="max-w-lg mt-6 text-gray-500 dark:text-gray-400 text-justify"
+            >
+              “ En un mundo donde las conexiones son a menudo superficiales y
+              transitorias, la idea de una amistad verdadera y perdurable puede
+              parecer un ideal lejano. Sin embargo, para quienes vivimos la fe
+              cristiana, existe un modelo y una fuente de amistad que trasciende
+              lo común: la amistad en Cristo. ”
+            </p>
+
+            <h3 class="mt-6 text-lg font-medium text-blue-500">
+              Salmos 119:10
+            </h3>
+            <p class="text-gray-600 dark:text-gray-300">
+              Iglesia Cristiana "La Nueva Jerusalén"
+            </p>
+            <!-- Dirección con icono -->
+            <div
+              class="flex items-center mt-2 text-gray-600 dark:text-gray-400"
+            >
+              <!-- Icono de ubicación de Heroicons -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 mr-2 text-blue-400"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                />
+              </svg>
+              <span class="text-sm"
+                >Av. Arenales 210, Pueblo Nuevo, Chincha</span
+              >
+            </div>
+
+            <div
+              class="flex items-center justify-between mt-12 lg:justify-start gap-2"
+            >
+              <button
+                title="Imagen anterior"
+                (click)="prevImage()"
+                class="p-2 text-gray-800 transition-colors duration-300 border rounded-full rtl:-scale-x-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 hover:bg-gray-100"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-6 h-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 19l-7-7 7-7"
+                  />
+                </svg>
+              </button>
+
+              <button
+                title="Siguiente imagen"
+                (click)="nextImage()"
+                class="p-2 text-gray-800 transition-colors duration-300 border rounded-full rtl:-scale-x-100 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-800 hover:bg-gray-100"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="w-6 h-6"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

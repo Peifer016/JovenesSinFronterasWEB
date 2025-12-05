@@ -5,20 +5,20 @@ export interface LoginRequest {
 }
 
 export interface RegisterRequest {
-  nombre : string;
-  apellido : string;
-  email : string;
-  telefono : string;
-  direccion : string;
-  nombreUsuario : string;
-  contrasena : string;
+  nombre: string;
+  apellido: string;
+  email: string;
+  telefono: string;
+  direccion: string;
+  contrasena: string;
 }
 
 export interface AuthResponse {
   data: {
     token: string;
     usuarioId: number;
-    expira: string;
+    nombrePersona: string;
+    expira: number;
   };
   success: boolean;
   message: string;
@@ -26,8 +26,8 @@ export interface AuthResponse {
 }
 
 export interface User {
-  id: number;
+  id: string;
   name: string;
   email: string;
-  expira: string;
+  expira?: number;
 }
